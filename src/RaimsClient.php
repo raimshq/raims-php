@@ -27,7 +27,7 @@ use Raims\Service\WithdrawalsService;
  */
 final class RaimsClient
 {
-    public const VERSION = '1.0.0';
+    public const VERSION = '1.0.1';
     public const API_BASE = 'https://api.raims.com';
 
     public readonly AccountsService $accounts;

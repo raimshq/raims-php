@@ -13,7 +13,6 @@ namespace Raims\Model;
  * @property-read int $net_amount_cents Valor destinado à conta de destino, em centavos de real: amount_cents menos fee_amount_cents. Consulte status para saber se a transferência foi concluída.
  * @property-read 'PENDING'|'PROCESSING'|'COMPLETED'|'FAILED'|'CANCELED'|'UNKNOWN' $status Estado atual do saque. PENDING: aguardando processamento; PROCESSING: em processamento; COMPLETED: concluído; FAILED: falhou; CANCELED: cancelado; UNKNOWN: estado sem classificação disponível. Apenas COMPLETED confirma a conclusão.
  * @property-read \Raims\Model\WithdrawalFailureReason|null $failure_reason Motivo conhecido da falha, ou null quando o saque não está em FAILED. Um motivo indisponível não deve ser interpretado como autorização para repetir o saque.
- * @property-read \Raims\Model\WithdrawalBankAccount|null $bank_account Conta de destino registrada em um saque bancário, ou null quando não se aplica. O número da conta é apresentado parcialmente.
  * @property-read \Raims\Model\WithdrawalPixDestination|null $pix_destination Destino Pix registrado para o saque, ou null quando não há dados disponíveis. A chave é apresentada parcialmente.
  * @property-read int $requested_at Instante da solicitação, em segundos Unix UTC.
  * @property-read int|null $completed_at Instante da conclusão, em segundos Unix UTC, ou null quando não houve conclusão.
@@ -24,7 +23,6 @@ final class Withdrawal extends \Raims\ApiResource
 {
     protected const FIELD_TYPES = [
         'failure_reason' => 'Raims\\Model\\WithdrawalFailureReason',
-        'bank_account' => 'Raims\\Model\\WithdrawalBankAccount',
         'pix_destination' => 'Raims\\Model\\WithdrawalPixDestination',
     ];
 }

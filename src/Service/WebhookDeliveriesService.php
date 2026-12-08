@@ -13,7 +13,7 @@ final class WebhookDeliveriesService extends AbstractService
     /**
      * Listar entregas de webhooks
      *
-     * @param array{page_size?: int, after?: string, before?: string, webhook_id?: string, event_type?: string, event_id?: string, status?: 'pending'|'processing'|'delivered'|'failed'|'canceled', created_gte?: int, created_lte?: int} $params
+     * @param array{page_size?: int, after?: string, before?: string, webhook_id?: string, event_type?: 'charge.created'|'charge.updated'|'charge.paid'|'charge.expired'|'charge.canceled'|'charge.failed'|'refund.requested'|'refund.completed'|'refund.failed'|'webhook.test'|'withdrawal.requested'|'withdrawal.completed'|'withdrawal.failed'|'dispute.opened'|'dispute.updated'|'dispute.closed'|'dispute.funds_debited'|'balance.hold.created'|'balance.hold.released'|'statement.created'|'ted.received'|'pix_refund.received'|'boleto.compensated'|'payment_link.created'|'payment_link.updated'|'refund.accepted'|'account.restored'|'customer.created'|'customer.updated'|'customer.deleted'|'withdrawal.accepted'|'charge.fully_refunded'|'charge.partially_refunded'|'withdrawal.destination_changed'|'boleto.overpayment_received'|'refund.reconciliation_required'|'boleto.partial_settlement_detected'|'withdrawal.automatic_settings_changed'|'charge.payment_instructions_available'|'charge.payment_instructions_failed', event_id?: string, status?: 'pending'|'processing'|'delivered'|'failed'|'canceled', created_gte?: int, created_lte?: int} $params
      * @param array{api_key?: string, idempotency_key?: string, timeout?: float, max_network_retries?: int}|RequestOptions $options
      * @throws \Raims\Exception\ApiErrorException
      * @throws \Raims\Exception\ApiConnectionException

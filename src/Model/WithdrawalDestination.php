@@ -8,7 +8,7 @@ namespace Raims\Model;
 
 /**
  * @property-read string $id Identificador público do destino, com prefixo wdst_. Use-o para consultar este destino; ele não identifica uma solicitação de saque.
- * @property-read 'CNPJ'|'EVP'|'PHONE'|'EMAIL' $key_type Tipo da chave Pix: CNPJ, chave aleatória (EVP), telefone (PHONE) ou e-mail (EMAIL).
+ * @property-read 'CNPJ' $key_type Tipo da chave Pix elegível. A consulta retorna CNPJ.
  * @property-read string $key_masked Chave Pix parcialmente ocultada. A consulta não retorna o valor completo.
  * @property-read string $holder_name Nome do titular associado ao destino verificado da empresa.
  * @property-read string $bank_ispb ISPB da instituição do destino. Preserve os zeros à esquerda.

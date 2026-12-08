@@ -136,11 +136,14 @@ function normalizeSchema(array $schema): array
     $branches = $schema['anyOf'];
     $nonNull = array_values(array_filter($branches, static fn ($branch) => ($branch['type'] ?? null) !== 'null'));
     $null = array_values(array_filter($branches, static fn ($branch) => ($branch['type'] ?? null) === 'null'));
-    if (count($branches) !== 2 || count($nonNull) !== 1 || count($null) !== 1) {
-        throw new RuntimeException('Unsupported anyOf schema. Only one concrete branch and null are supported.');
+    $allStrings = count($nonNull) > 1 && count(array_filter($nonNull, static fn ($branch) => ($branch['type'] ?? null) === 'string')) === count($nonNull);
+    if (count($null) !== 1 || count($nonNull) !== 1 && !$allStrings) {
+        throw new RuntimeException('Unsupported anyOf schema. Expected a nullable type or nullable string alternatives.');
     }
     $outer = array_diff_key($schema, ['anyOf' => true]);
-    $normalized = array_replace(normalizeSchema($nonNull[0]), $outer);
+    // Request types share one PHP type across string alternatives. The API validates each alternative.
+    $shape = $allStrings ? ['type' => 'string'] : normalizeSchema($nonNull[0]);
+    $normalized = array_replace($shape, $outer);
     $normalized['x-sdk-nullable'] = true;
 
     return $normalized;

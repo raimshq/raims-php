@@ -7,7 +7,7 @@ declare(strict_types=1);
 namespace Raims\Model;
 
 /**
- * @property-read 'CNPJ'|'EVP'|'PHONE'|'EMAIL' $key_type Tipo da chave usada no saque: CNPJ, EVP (aleatória), PHONE (telefone) ou EMAIL.
+ * @property-read 'CNPJ' $key_type Tipo da chave usada no saque. O valor é CNPJ.
  * @property-read string $key_masked Chave Pix parcialmente oculta.
  * @property-read string $holder_name Nome do titular do destino registrado no saque.
  * @property-read string $bank_ispb ISPB da instituição de destino.

@@ -11,7 +11,7 @@ namespace Raims\Model;
  * @property-read int $fee_threshold_amount_cents Valor solicitado a partir do qual a tarifa de saque é zero, em centavos de real.
  * @property-read int $fee_below_threshold_cents Tarifa descontada do valor solicitado quando ele fica abaixo de fee_threshold_amount_cents, em centavos de real.
  * @property-read int $available_amount_cents Saldo disponível para retirada, em centavos de real. A solicitação também precisa respeitar os limites e a tarifa aplicáveis.
- * @property-read bool $destination_configured Indica se há destino Pix próprio cadastrado para o saque. No Sandbox, retorna false.
+ * @property-read bool $destination_configured Indica se a chave Pix padrão corresponde ao CNPJ cadastrado da empresa. No Sandbox, retorna false.
  * @property-read \Raims\Model\WithdrawalPeriodLimits|null $limits Limites Pix e consumo do período atual para o contexto do destino padrão, interno ou externo. Retorna null quando o contexto não puder ser identificado ou no Sandbox.
  */
 final class WithdrawalLimits extends \Raims\ApiResource

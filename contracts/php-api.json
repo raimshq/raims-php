@@ -848,54 +848,6 @@
                         "value": "pix"
                     }
                 },
-                "BOLETO_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "boleto"
-                    }
-                },
-                "BOLETO_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "credit_card"
-                    }
-                },
-                "BOLETO_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "debit"
-                    }
-                },
-                "BOLETO_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "pix"
-                    }
-                },
-                "BOLETO_AVAILABLE_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "production"
-                    }
-                },
-                "BOLETO_AVAILABLE_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "sandbox"
-                    }
-                },
                 "BOLETO_COMPENSATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
                     "final": false,
                     "declared_type": null,
@@ -937,54 +889,6 @@
                     }
                 },
                 "BOLETO_COMPENSATED_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "sandbox"
-                    }
-                },
-                "BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "boleto"
-                    }
-                },
-                "BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "credit_card"
-                    }
-                },
-                "BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "debit"
-                    }
-                },
-                "BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "pix"
-                    }
-                },
-                "BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "production"
-                    }
-                },
-                "BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX": {
                     "final": false,
                     "declared_type": null,
                     "value": {
@@ -2936,6 +2840,326 @@
                         "value": "desc"
                     }
                 },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_ACCOUNT_RESTORED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "account.restored"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_BALANCE_HOLD_CREATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "balance.hold.created"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_BALANCE_HOLD_RELEASED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "balance.hold.released"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_BOLETO_COMPENSATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "boleto.compensated"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_BOLETO_OVERPAYMENT_RECEIVED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "boleto.overpayment_received"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_BOLETO_PARTIAL_SETTLEMENT_DETECTED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "boleto.partial_settlement_detected"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CHARGE_CANCELED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.canceled"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CHARGE_CREATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.created"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CHARGE_EXPIRED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.expired"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CHARGE_FAILED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.failed"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CHARGE_FULLY_REFUNDED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.fully_refunded"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CHARGE_PAID": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.paid"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CHARGE_PARTIALLY_REFUNDED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.partially_refunded"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CHARGE_PAYMENT_INSTRUCTIONS_AVAILABLE": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.payment_instructions_available"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CHARGE_PAYMENT_INSTRUCTIONS_FAILED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.payment_instructions_failed"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CHARGE_UPDATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.updated"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CUSTOMER_CREATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "customer.created"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CUSTOMER_DELETED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "customer.deleted"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CUSTOMER_UPDATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "customer.updated"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_DISPUTE_CLOSED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "dispute.closed"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_DISPUTE_FUNDS_DEBITED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "dispute.funds_debited"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_DISPUTE_OPENED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "dispute.opened"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_DISPUTE_UPDATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "dispute.updated"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_PAYMENT_LINK_CREATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "payment_link.created"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_PAYMENT_LINK_UPDATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "payment_link.updated"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_PIX_REFUND_RECEIVED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "pix_refund.received"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_REFUND_ACCEPTED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "refund.accepted"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_REFUND_COMPLETED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "refund.completed"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_REFUND_FAILED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "refund.failed"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_REFUND_RECONCILIATION_REQUIRED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "refund.reconciliation_required"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_REFUND_REQUESTED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "refund.requested"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_STATEMENT_CREATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "statement.created"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_TED_RECEIVED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "ted.received"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_WEBHOOK_TEST": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "webhook.test"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_WITHDRAWAL_ACCEPTED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "withdrawal.accepted"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "withdrawal.automatic_settings_changed"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_WITHDRAWAL_COMPLETED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "withdrawal.completed"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_WITHDRAWAL_DESTINATION_CHANGED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "withdrawal.destination_changed"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_WITHDRAWAL_FAILED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "withdrawal.failed"
+                    }
+                },
+                "LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_WITHDRAWAL_REQUESTED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "withdrawal.requested"
+                    }
+                },
                 "LIST_WEBHOOK_DELIVERIES_QUERY_STATUS_CANCELED": {
                     "final": false,
                     "declared_type": null,
@@ -2974,6 +3198,326 @@
                     "value": {
                         "type": "string",
                         "value": "processing"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_ACCOUNT_RESTORED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "account.restored"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_BALANCE_HOLD_CREATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "balance.hold.created"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_BALANCE_HOLD_RELEASED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "balance.hold.released"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_BOLETO_COMPENSATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "boleto.compensated"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_BOLETO_OVERPAYMENT_RECEIVED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "boleto.overpayment_received"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_BOLETO_PARTIAL_SETTLEMENT_DETECTED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "boleto.partial_settlement_detected"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CHARGE_CANCELED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.canceled"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CHARGE_CREATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.created"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CHARGE_EXPIRED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.expired"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CHARGE_FAILED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.failed"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CHARGE_FULLY_REFUNDED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.fully_refunded"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CHARGE_PAID": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.paid"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CHARGE_PARTIALLY_REFUNDED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.partially_refunded"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CHARGE_PAYMENT_INSTRUCTIONS_AVAILABLE": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.payment_instructions_available"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CHARGE_PAYMENT_INSTRUCTIONS_FAILED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.payment_instructions_failed"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CHARGE_UPDATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.updated"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CUSTOMER_CREATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "customer.created"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CUSTOMER_DELETED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "customer.deleted"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CUSTOMER_UPDATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "customer.updated"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_DISPUTE_CLOSED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "dispute.closed"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_DISPUTE_FUNDS_DEBITED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "dispute.funds_debited"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_DISPUTE_OPENED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "dispute.opened"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_DISPUTE_UPDATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "dispute.updated"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_PAYMENT_LINK_CREATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "payment_link.created"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_PAYMENT_LINK_UPDATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "payment_link.updated"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_PIX_REFUND_RECEIVED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "pix_refund.received"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_REFUND_ACCEPTED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "refund.accepted"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_REFUND_COMPLETED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "refund.completed"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_REFUND_FAILED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "refund.failed"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_REFUND_RECONCILIATION_REQUIRED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "refund.reconciliation_required"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_REFUND_REQUESTED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "refund.requested"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_STATEMENT_CREATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "statement.created"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_TED_RECEIVED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "ted.received"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_WEBHOOK_TEST": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "webhook.test"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_WITHDRAWAL_ACCEPTED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "withdrawal.accepted"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "withdrawal.automatic_settings_changed"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_WITHDRAWAL_COMPLETED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "withdrawal.completed"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_WITHDRAWAL_DESTINATION_CHANGED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "withdrawal.destination_changed"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_WITHDRAWAL_FAILED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "withdrawal.failed"
+                    }
+                },
+                "LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_WITHDRAWAL_REQUESTED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "withdrawal.requested"
                     }
                 },
                 "LIST_WITHDRAWALS_QUERY_SORT_ORDER_ASC": {
@@ -3185,102 +3729,6 @@
                     }
                 },
                 "PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "sandbox"
-                    }
-                },
-                "PIX_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "boleto"
-                    }
-                },
-                "PIX_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "credit_card"
-                    }
-                },
-                "PIX_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "debit"
-                    }
-                },
-                "PIX_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "pix"
-                    }
-                },
-                "PIX_AVAILABLE_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "production"
-                    }
-                },
-                "PIX_AVAILABLE_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "sandbox"
-                    }
-                },
-                "PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "boleto"
-                    }
-                },
-                "PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "credit_card"
-                    }
-                },
-                "PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "debit"
-                    }
-                },
-                "PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "pix"
-                    }
-                },
-                "PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "production"
-                    }
-                },
-                "PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX": {
                     "final": false,
                     "declared_type": null,
                     "value": {
@@ -3960,6 +4408,318 @@
                         "value": 1
                     }
                 },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_ACCOUNT_RESTORED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "account.restored"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_BALANCE_HOLD_CREATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "balance.hold.created"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_BALANCE_HOLD_RELEASED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "balance.hold.released"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_BOLETO_COMPENSATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "boleto.compensated"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_BOLETO_OVERPAYMENT_RECEIVED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "boleto.overpayment_received"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_BOLETO_PARTIAL_SETTLEMENT_DETECTED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "boleto.partial_settlement_detected"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_CHARGE_CANCELED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.canceled"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_CHARGE_CREATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.created"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_CHARGE_EXPIRED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.expired"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_CHARGE_FAILED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.failed"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_CHARGE_FULLY_REFUNDED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.fully_refunded"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_CHARGE_PAID": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.paid"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_CHARGE_PARTIALLY_REFUNDED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.partially_refunded"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_CHARGE_PAYMENT_INSTRUCTIONS_AVAILABLE": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.payment_instructions_available"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_CHARGE_PAYMENT_INSTRUCTIONS_FAILED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.payment_instructions_failed"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_CHARGE_UPDATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "charge.updated"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_CUSTOMER_CREATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "customer.created"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_CUSTOMER_DELETED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "customer.deleted"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_CUSTOMER_UPDATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "customer.updated"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_DISPUTE_CLOSED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "dispute.closed"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_DISPUTE_FUNDS_DEBITED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "dispute.funds_debited"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_DISPUTE_OPENED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "dispute.opened"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_DISPUTE_UPDATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "dispute.updated"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_PAYMENT_LINK_CREATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "payment_link.created"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_PAYMENT_LINK_UPDATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "payment_link.updated"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_PIX_REFUND_RECEIVED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "pix_refund.received"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_REFUND_ACCEPTED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "refund.accepted"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_REFUND_COMPLETED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "refund.completed"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_REFUND_FAILED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "refund.failed"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_REFUND_RECONCILIATION_REQUIRED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "refund.reconciliation_required"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_REFUND_REQUESTED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "refund.requested"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_STATEMENT_CREATED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "statement.created"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_TED_RECEIVED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "ted.received"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_WITHDRAWAL_ACCEPTED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "withdrawal.accepted"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "withdrawal.automatic_settings_changed"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_WITHDRAWAL_COMPLETED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "withdrawal.completed"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_WITHDRAWAL_DESTINATION_CHANGED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "withdrawal.destination_changed"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_WITHDRAWAL_FAILED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "withdrawal.failed"
+                    }
+                },
+                "UPDATE_WEBHOOK_REQUEST_EVENTS_WITHDRAWAL_REQUESTED": {
+                    "final": false,
+                    "declared_type": null,
+                    "value": {
+                        "type": "string",
+                        "value": "withdrawal.requested"
+                    }
+                },
                 "WEBHOOK_CREATED_DISABLED_REASON_CONTINUOUS_FAILURE": {
                     "final": false,
                     "declared_type": null,
@@ -4528,30 +5288,6 @@
                         "value": "CNPJ"
                     }
                 },
-                "WITHDRAWAL_DESTINATION_KEY_TYPE_EMAIL": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "EMAIL"
-                    }
-                },
-                "WITHDRAWAL_DESTINATION_KEY_TYPE_EVP": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "EVP"
-                    }
-                },
-                "WITHDRAWAL_DESTINATION_KEY_TYPE_PHONE": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "PHONE"
-                    }
-                },
                 "WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
                     "final": false,
                     "declared_type": null,
@@ -4592,14 +5328,6 @@
                         "value": "ABOVE_MAXIMUM_WITHDRAWAL"
                     }
                 },
-                "WITHDRAWAL_FAILURE_REASON_CODE_BANK_ACCOUNT_UNAVAILABLE": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "BANK_ACCOUNT_UNAVAILABLE"
-                    }
-                },
                 "WITHDRAWAL_FAILURE_REASON_CODE_BANK_PROCESSING_FAILURE": {
                     "final": false,
                     "declared_type": null,
@@ -4614,14 +5342,6 @@
                     "value": {
                         "type": "string",
                         "value": "BANK_TIMEOUT"
-                    }
-                },
-                "WITHDRAWAL_FAILURE_REASON_CODE_BANK_UNSUPPORTED": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "BANK_UNSUPPORTED"
                     }
                 },
                 "WITHDRAWAL_FAILURE_REASON_CODE_BELOW_MINIMUM_WITHDRAWAL": {
@@ -4664,20 +5384,12 @@
                         "value": "INTERNAL_ERROR"
                     }
                 },
-                "WITHDRAWAL_FAILURE_REASON_CODE_INVALID_ACCOUNT_TYPE": {
+                "WITHDRAWAL_FAILURE_REASON_CODE_INVALID_PIX_DESTINATION": {
                     "final": false,
                     "declared_type": null,
                     "value": {
                         "type": "string",
-                        "value": "INVALID_ACCOUNT_TYPE"
-                    }
-                },
-                "WITHDRAWAL_FAILURE_REASON_CODE_INVALID_BANK_ACCOUNT": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "INVALID_BANK_ACCOUNT"
+                        "value": "INVALID_PIX_DESTINATION"
                     }
                 },
                 "WITHDRAWAL_FAILURE_REASON_CODE_RISK_POLICY_REJECTED": {
@@ -4718,30 +5430,6 @@
                     "value": {
                         "type": "string",
                         "value": "CNPJ"
-                    }
-                },
-                "WITHDRAWAL_PIX_DESTINATION_KEY_TYPE_EMAIL": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "EMAIL"
-                    }
-                },
-                "WITHDRAWAL_PIX_DESTINATION_KEY_TYPE_EVP": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "EVP"
-                    }
-                },
-                "WITHDRAWAL_PIX_DESTINATION_KEY_TYPE_PHONE": {
-                    "final": false,
-                    "declared_type": null,
-                    "value": {
-                        "type": "string",
-                        "value": "PHONE"
                     }
                 },
                 "WITHDRAWAL_REQUESTED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
@@ -12810,10 +13498,6 @@
                         "access": "-read",
                         "type": "int"
                     },
-                    "bank_account": {
-                        "access": "-read",
-                        "type": "\\Raims\\Model\\WithdrawalBankAccount|null"
-                    },
                     "canceled_at": {
                         "access": "-read",
                         "type": "int|null"
@@ -12853,75 +13537,6 @@
                     "status": {
                         "access": "-read",
                         "type": "'PENDING'|'PROCESSING'|'COMPLETED'|'FAILED'|'CANCELED'|'UNKNOWN'"
-                    }
-                },
-                "params": [],
-                "types": []
-            }
-        },
-        "Raims\\Model\\WithdrawalBankAccount": {
-            "kind": "class",
-            "parent": "Raims\\ApiResource",
-            "interfaces": [
-                "ArrayAccess",
-                "JsonSerializable"
-            ],
-            "abstract": false,
-            "final": true,
-            "readonly": false,
-            "methods": {
-                "__construct": {
-                    "visibility": "public",
-                    "static": false,
-                    "abstract": false,
-                    "final": false,
-                    "by_reference": false,
-                    "return_type": null,
-                    "parameters": [
-                        {
-                            "name": "data",
-                            "type": "array",
-                            "optional": true,
-                            "variadic": false,
-                            "by_reference": false,
-                            "default": {
-                                "array": []
-                            }
-                        },
-                        {
-                            "name": "response",
-                            "type": "Raims\\HttpClient\\HttpResponse|null",
-                            "optional": true,
-                            "variadic": false,
-                            "by_reference": false,
-                            "default": {
-                                "type": "null",
-                                "value": null
-                            }
-                        }
-                    ],
-                    "phpdoc": {
-                        "properties": [],
-                        "params": [],
-                        "types": []
-                    }
-                }
-            },
-            "properties": [],
-            "constants": [],
-            "phpdoc": {
-                "properties": {
-                    "account_number_masked": {
-                        "access": "-read",
-                        "type": "string|null"
-                    },
-                    "bank_code": {
-                        "access": "-read",
-                        "type": "string"
-                    },
-                    "branch": {
-                        "access": "-read",
-                        "type": "string|null"
                     }
                 },
                 "params": [],
@@ -13002,7 +13617,7 @@
                     },
                     "key_type": {
                         "access": "-read",
-                        "type": "'CNPJ'|'EVP'|'PHONE'|'EMAIL'"
+                        "type": "'CNPJ'"
                     },
                     "verified_at": {
                         "access": "-read",
@@ -13214,7 +13829,7 @@
                 "properties": {
                     "code": {
                         "access": "-read",
-                        "type": "'INVALID_BANK_ACCOUNT'|'BANK_ACCOUNT_UNAVAILABLE'|'BANK_UNSUPPORTED'|'INVALID_ACCOUNT_TYPE'|'INSUFFICIENT_BALANCE'|'BLOCKED_BALANCE'|'BELOW_MINIMUM_WITHDRAWAL'|'ABOVE_MAXIMUM_WITHDRAWAL'|'WITHDRAWAL_LIMIT_REACHED'|'DUPLICATED_REQUEST'|'RISK_POLICY_REJECTED'|'WITHDRAWAL_TEMPORARILY_UNAVAILABLE'|'BANK_PROCESSING_FAILURE'|'BANK_TIMEOUT'|'INTERNAL_ERROR'|'WITHDRAWAL_FAILURE_REASON_UNAVAILABLE'"
+                        "type": "'INVALID_PIX_DESTINATION'|'INSUFFICIENT_BALANCE'|'BLOCKED_BALANCE'|'BELOW_MINIMUM_WITHDRAWAL'|'ABOVE_MAXIMUM_WITHDRAWAL'|'WITHDRAWAL_LIMIT_REACHED'|'DUPLICATED_REQUEST'|'RISK_POLICY_REJECTED'|'WITHDRAWAL_TEMPORARILY_UNAVAILABLE'|'BANK_PROCESSING_FAILURE'|'BANK_TIMEOUT'|'INTERNAL_ERROR'|'WITHDRAWAL_FAILURE_REASON_UNAVAILABLE'"
                     },
                     "message": {
                         "access": "-read",
@@ -13608,7 +14223,7 @@
                     },
                     "key_type": {
                         "access": "-read",
-                        "type": "'CNPJ'|'EVP'|'PHONE'|'EMAIL'"
+                        "type": "'CNPJ'"
                     }
                 },
                 "params": [],
@@ -13985,7 +14600,7 @@
                     "declared_type": null,
                     "value": {
                         "type": "string",
-                        "value": "1.0.0"
+                        "value": "2.0.0"
                     }
                 }
             },
@@ -16823,7 +17438,7 @@
                         "properties": [],
                         "params": {
                             "options": "array{api_key?:string,idempotency_key?:string,timeout?:float,max_network_retries?:int}|RequestOptions",
-                            "params": "array{page_size?:int,after?:string,before?:string,webhook_id?:string,event_type?:string,event_id?:string,status?:'pending'|'processing'|'delivered'|'failed'|'canceled',created_gte?:int,created_lte?:int}"
+                            "params": "array{page_size?:int,after?:string,before?:string,webhook_id?:string,event_type?:'charge.created'|'charge.updated'|'charge.paid'|'charge.expired'|'charge.canceled'|'charge.failed'|'refund.requested'|'refund.completed'|'refund.failed'|'webhook.test'|'withdrawal.requested'|'withdrawal.completed'|'withdrawal.failed'|'dispute.opened'|'dispute.updated'|'dispute.closed'|'dispute.funds_debited'|'balance.hold.created'|'balance.hold.released'|'statement.created'|'ted.received'|'pix_refund.received'|'boleto.compensated'|'payment_link.created'|'payment_link.updated'|'refund.accepted'|'account.restored'|'customer.created'|'customer.updated'|'customer.deleted'|'withdrawal.accepted'|'charge.fully_refunded'|'charge.partially_refunded'|'withdrawal.destination_changed'|'boleto.overpayment_received'|'refund.reconciliation_required'|'boleto.partial_settlement_detected'|'withdrawal.automatic_settings_changed'|'charge.payment_instructions_available'|'charge.payment_instructions_failed',event_id?:string,status?:'pending'|'processing'|'delivered'|'failed'|'canceled',created_gte?:int,created_lte?:int}"
                         },
                         "types": []
                     }
@@ -17160,7 +17775,7 @@
                         "properties": [],
                         "params": {
                             "options": "array{api_key?:string,idempotency_key?:string,timeout?:float,max_network_retries?:int}|RequestOptions",
-                            "params": "array{page_size?:int,after?:string,before?:string,event_type?:string,resource_id?:string,created_gte?:int,created_lte?:int}"
+                            "params": "array{page_size?:int,after?:string,before?:string,event_type?:'charge.created'|'charge.updated'|'charge.paid'|'charge.expired'|'charge.canceled'|'charge.failed'|'refund.requested'|'refund.completed'|'refund.failed'|'webhook.test'|'withdrawal.requested'|'withdrawal.completed'|'withdrawal.failed'|'dispute.opened'|'dispute.updated'|'dispute.closed'|'dispute.funds_debited'|'balance.hold.created'|'balance.hold.released'|'statement.created'|'ted.received'|'pix_refund.received'|'boleto.compensated'|'payment_link.created'|'payment_link.updated'|'refund.accepted'|'account.restored'|'customer.created'|'customer.updated'|'customer.deleted'|'withdrawal.accepted'|'charge.fully_refunded'|'charge.partially_refunded'|'withdrawal.destination_changed'|'boleto.overpayment_received'|'refund.reconciliation_required'|'boleto.partial_settlement_detected'|'withdrawal.automatic_settings_changed'|'charge.payment_instructions_available'|'charge.payment_instructions_failed',resource_id?:string,created_gte?:int,created_lte?:int}"
                         },
                         "types": []
                     }
@@ -17624,7 +18239,7 @@
                         "properties": [],
                         "params": {
                             "options": "array{api_key?:string,idempotency_key?:string,timeout?:float,max_network_retries?:int}|RequestOptions",
-                            "params": "array{name?:string,url?:string,events?:list<string>,is_active?:bool}",
+                            "params": "array{name?:string,url?:string,events?:list<'charge.created'|'charge.paid'|'charge.canceled'|'charge.failed'|'refund.requested'|'refund.completed'|'refund.failed'|'charge.updated'|'charge.expired'|'withdrawal.requested'|'withdrawal.completed'|'withdrawal.failed'|'dispute.opened'|'dispute.updated'|'dispute.closed'|'dispute.funds_debited'|'balance.hold.created'|'balance.hold.released'|'statement.created'|'ted.received'|'pix_refund.received'|'charge.payment_instructions_available'|'charge.payment_instructions_failed'|'boleto.compensated'|'payment_link.created'|'payment_link.updated'|'refund.accepted'|'account.restored'|'customer.created'|'customer.updated'|'customer.deleted'|'withdrawal.accepted'|'charge.fully_refunded'|'charge.partially_refunded'|'withdrawal.destination_changed'|'boleto.overpayment_received'|'refund.reconciliation_required'|'boleto.partial_settlement_detected'|'withdrawal.automatic_settings_changed'>,is_active?:bool}",
                             "webhookId": "string"
                         },
                         "types": []

@@ -925,7 +925,7 @@ List events for the authenticated company and environment in domains the credent
 | `page_size` | `int` | No | Number of events per page. The response indicates whether another page exists and supplies the cursor for it. |
 | `after` | `string` | No | Use the cursor from `page.next_after` to move forward. Keep the filters used for the first page. |
 | `before` | `string` | No | Use the cursor from `page.previous_before` to move backward. Keep the filters used for the first page. |
-| `event_type` | `string` | No | Filter by event name, such as `charge.paid`. |
+| `event_type` | `'charge.created'\|'charge.updated'\|'charge.paid'\|'charge.expired'\|'charge.canceled'\|'charge.failed'\|'refund.requested'\|'refund.completed'\|'refund.failed'\|'webhook.test'\|'withdrawal.requested'\|'withdrawal.completed'\|'withdrawal.failed'\|'dispute.opened'\|'dispute.updated'\|'dispute.closed'\|'dispute.funds_debited'\|'balance.hold.created'\|'balance.hold.released'\|'statement.created'\|'ted.received'\|'pix_refund.received'\|'boleto.compensated'\|'payment_link.created'\|'payment_link.updated'\|'refund.accepted'\|'account.restored'\|'customer.created'\|'customer.updated'\|'customer.deleted'\|'withdrawal.accepted'\|'charge.fully_refunded'\|'charge.partially_refunded'\|'withdrawal.destination_changed'\|'boleto.overpayment_received'\|'refund.reconciliation_required'\|'boleto.partial_settlement_detected'\|'withdrawal.automatic_settings_changed'\|'charge.payment_instructions_available'\|'charge.payment_instructions_failed'` | No | Filter by event name, such as `charge.paid`. |
 | `resource_id` | `string` | No | Filter by the public ID in the event payload's `data.id` field. |
 | `created_gte` | `int` | No | Filter events created at or after this time, in UTC Unix seconds. |
 | `created_lte` | `int` | No | Filter events created at or before this time, in UTC Unix seconds. If you supply `created_gte`, this value must be at least as large. |
@@ -994,7 +994,7 @@ Track deliveries for the authenticated company and environment, including pendin
 | `after` | `string` | No | To move forward, copy page.next_after from the previous response. Use only after or before. |
 | `before` | `string` | No | To move backward, copy page.previous_before from the previous response. Use only after or before. |
 | `webhook_id` | `string` | No | Filter deliveries for a destination, including deleted destinations whose delivery history is still available. |
-| `event_type` | `string` | No | Filter by the code of the event received by the webhook. |
+| `event_type` | `'charge.created'\|'charge.updated'\|'charge.paid'\|'charge.expired'\|'charge.canceled'\|'charge.failed'\|'refund.requested'\|'refund.completed'\|'refund.failed'\|'webhook.test'\|'withdrawal.requested'\|'withdrawal.completed'\|'withdrawal.failed'\|'dispute.opened'\|'dispute.updated'\|'dispute.closed'\|'dispute.funds_debited'\|'balance.hold.created'\|'balance.hold.released'\|'statement.created'\|'ted.received'\|'pix_refund.received'\|'boleto.compensated'\|'payment_link.created'\|'payment_link.updated'\|'refund.accepted'\|'account.restored'\|'customer.created'\|'customer.updated'\|'customer.deleted'\|'withdrawal.accepted'\|'charge.fully_refunded'\|'charge.partially_refunded'\|'withdrawal.destination_changed'\|'boleto.overpayment_received'\|'refund.reconciliation_required'\|'boleto.partial_settlement_detected'\|'withdrawal.automatic_settings_changed'\|'charge.payment_instructions_available'\|'charge.payment_instructions_failed'` | No | Filter by the code of the event received by the webhook. |
 | `event_id` | `string` | No | Filter deliveries by event ID. Includes both original deliveries and resends for that event. Keep the same value when using a cursor. |
 | `status` | `'pending'\|'processing'\|'delivered'\|'failed'\|'canceled'` | No | Filter by current delivery status. |
 | `created_gte` | `int` | No | Include deliveries created at or after this time, in UTC Unix seconds. This filter uses the delivery creation time. |
@@ -1205,7 +1205,7 @@ Change the webhook name, URL, events, or activation status. Send only the fields
 | --- | --- | --- | --- |
 | `name` | `string` | No | New webhook name. |
 | `url` | `string` | No | New HTTPS URL receiving events, on the default port 443. |
-| `events` | `list<string>` | No | Complete list of events the destination should receive. Replaces the previous selection. |
+| `events` | `list<'charge.created'\|'charge.paid'\|'charge.canceled'\|'charge.failed'\|'refund.requested'\|'refund.completed'\|'refund.failed'\|'charge.updated'\|'charge.expired'\|'withdrawal.requested'\|'withdrawal.completed'\|'withdrawal.failed'\|'dispute.opened'\|'dispute.updated'\|'dispute.closed'\|'dispute.funds_debited'\|'balance.hold.created'\|'balance.hold.released'\|'statement.created'\|'ted.received'\|'pix_refund.received'\|'charge.payment_instructions_available'\|'charge.payment_instructions_failed'\|'boleto.compensated'\|'payment_link.created'\|'payment_link.updated'\|'refund.accepted'\|'account.restored'\|'customer.created'\|'customer.updated'\|'customer.deleted'\|'withdrawal.accepted'\|'charge.fully_refunded'\|'charge.partially_refunded'\|'withdrawal.destination_changed'\|'boleto.overpayment_received'\|'refund.reconciliation_required'\|'boleto.partial_settlement_detected'\|'withdrawal.automatic_settings_changed'>` | No | Complete list of events the destination should receive. Replaces the previous selection. |
 | `is_active` | `bool` | No | Use true to allow deliveries or false to disable the destination. |
 
 Returns: `200` `Webhook`.
@@ -1322,7 +1322,7 @@ $raims->withdrawalDestinations->all($params, $options);
 
 `GET /v1/withdrawal_destinations` · `ListWithdrawalDestinations`
 
-Retrieve verified Pix destinations owned by the company and identify the default before requesting a withdrawal. The query requires authorized access in Production.
+List the Pix keys eligible for your company's CNPJ and check the default before requesting a withdrawal. This request requires authorized access in Production.
 
 | Field in `$params` | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -1344,7 +1344,7 @@ $raims->withdrawalDestinations->retrieve($id, $options);
 
 `GET /v1/withdrawal_destinations/{id}` · `GetWithdrawalDestination`
 
-Retrieve a Pix destination owned by the company using the ID received in the listing. The response shows the masked key and indicates whether it is the current default. Use a Production API key.
+Retrieve a Pix key eligible for your company's CNPJ using the ID returned by the list. The response masks the key and says whether it is the default. Use a Production API key.
 
 `id`: Destination identifier returned by the list. Use the complete ID with the wdst_ prefix; a wd_ withdrawal ID belongs to a different resource.
 
@@ -1364,7 +1364,7 @@ $raims->withdrawals->create($params, $options);
 
 `POST /v1/withdrawals` · `CreateWithdrawal`
 
-Request a Pix withdrawal to the company's default key registered in the Dashboard. The requested amount includes the fee. To require the default destination you checked, provide expected_destination_id. Keep the identifier and track the same withdrawal while its result is pending.
+Request a withdrawal to the default Pix key registered in the Dashboard. The key must be the company's own CNPJ. The requested amount includes the fee. To use the default destination you verified, include expected_destination_id. Keep the ID and track the same withdrawal while it is pending.
 
 | Field in `$params` | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -1713,24 +1713,12 @@ $params = ['payment_method' => EnumValues::CREATE_CHARGE_REQUEST_PAYMENT_METHOD_
 | `BALANCE_HOLD_RELEASED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD` | `'credit_card'` | `BalanceHoldReleasedWebhookEvent.data.payment_method` |
 | `BALANCE_HOLD_RELEASED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `'debit'` | `BalanceHoldReleasedWebhookEvent.data.payment_method` |
 | `BALANCE_HOLD_RELEASED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX` | `'pix'` | `BalanceHoldReleasedWebhookEvent.data.payment_method` |
-| `BOLETO_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO` | `'boleto'` | `BoletoAvailableWebhookEvent.data.payment_method` |
-| `BOLETO_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD` | `'credit_card'` | `BoletoAvailableWebhookEvent.data.payment_method` |
-| `BOLETO_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `'debit'` | `BoletoAvailableWebhookEvent.data.payment_method` |
-| `BOLETO_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX` | `'pix'` | `BoletoAvailableWebhookEvent.data.payment_method` |
-| `BOLETO_AVAILABLE_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION` | `'production'` | `BoletoAvailableWebhookEvent.environment` |
-| `BOLETO_AVAILABLE_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX` | `'sandbox'` | `BoletoAvailableWebhookEvent.environment` |
 | `BOLETO_COMPENSATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO` | `'boleto'` | `BoletoCompensatedWebhookEvent.data.payment_method` |
 | `BOLETO_COMPENSATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD` | `'credit_card'` | `BoletoCompensatedWebhookEvent.data.payment_method` |
 | `BOLETO_COMPENSATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `'debit'` | `BoletoCompensatedWebhookEvent.data.payment_method` |
 | `BOLETO_COMPENSATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX` | `'pix'` | `BoletoCompensatedWebhookEvent.data.payment_method` |
 | `BOLETO_COMPENSATED_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION` | `'production'` | `BoletoCompensatedWebhookEvent.environment` |
 | `BOLETO_COMPENSATED_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX` | `'sandbox'` | `BoletoCompensatedWebhookEvent.environment` |
-| `BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO` | `'boleto'` | `BoletoIssuanceFailedWebhookEvent.data.payment_method` |
-| `BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD` | `'credit_card'` | `BoletoIssuanceFailedWebhookEvent.data.payment_method` |
-| `BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `'debit'` | `BoletoIssuanceFailedWebhookEvent.data.payment_method` |
-| `BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX` | `'pix'` | `BoletoIssuanceFailedWebhookEvent.data.payment_method` |
-| `BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION` | `'production'` | `BoletoIssuanceFailedWebhookEvent.environment` |
-| `BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX` | `'sandbox'` | `BoletoIssuanceFailedWebhookEvent.environment` |
 | `BOLETO_OVERPAYMENT_RECEIVED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO` | `'boleto'` | `BoletoOverpaymentReceivedWebhookEvent.data.payment_method` |
 | `BOLETO_OVERPAYMENT_RECEIVED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD` | `'credit_card'` | `BoletoOverpaymentReceivedWebhookEvent.data.payment_method` |
 | `BOLETO_OVERPAYMENT_RECEIVED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `'debit'` | `BoletoOverpaymentReceivedWebhookEvent.data.payment_method` |
@@ -1974,11 +1962,91 @@ $params = ['payment_method' => EnumValues::CREATE_CHARGE_REQUEST_PAYMENT_METHOD_
 | `LIST_DISPUTES_QUERY_SORT_ORDER_DESC` | `'desc'` | `ListDisputes.query.sort_order` |
 | `LIST_STATEMENTS_QUERY_SORT_ORDER_ASC` | `'asc'` | `ListStatements.query.sort_order` |
 | `LIST_STATEMENTS_QUERY_SORT_ORDER_DESC` | `'desc'` | `ListStatements.query.sort_order` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_ACCOUNT_RESTORED` | `'account.restored'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_BALANCE_HOLD_CREATED` | `'balance.hold.created'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_BALANCE_HOLD_RELEASED` | `'balance.hold.released'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_BOLETO_COMPENSATED` | `'boleto.compensated'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_BOLETO_OVERPAYMENT_RECEIVED` | `'boleto.overpayment_received'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_BOLETO_PARTIAL_SETTLEMENT_DETECTED` | `'boleto.partial_settlement_detected'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CHARGE_CANCELED` | `'charge.canceled'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CHARGE_CREATED` | `'charge.created'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CHARGE_EXPIRED` | `'charge.expired'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CHARGE_FAILED` | `'charge.failed'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CHARGE_FULLY_REFUNDED` | `'charge.fully_refunded'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CHARGE_PAID` | `'charge.paid'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CHARGE_PARTIALLY_REFUNDED` | `'charge.partially_refunded'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CHARGE_PAYMENT_INSTRUCTIONS_AVAILABLE` | `'charge.payment_instructions_available'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CHARGE_PAYMENT_INSTRUCTIONS_FAILED` | `'charge.payment_instructions_failed'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CHARGE_UPDATED` | `'charge.updated'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CUSTOMER_CREATED` | `'customer.created'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CUSTOMER_DELETED` | `'customer.deleted'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_CUSTOMER_UPDATED` | `'customer.updated'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_DISPUTE_CLOSED` | `'dispute.closed'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_DISPUTE_FUNDS_DEBITED` | `'dispute.funds_debited'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_DISPUTE_OPENED` | `'dispute.opened'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_DISPUTE_UPDATED` | `'dispute.updated'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_PAYMENT_LINK_CREATED` | `'payment_link.created'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_PAYMENT_LINK_UPDATED` | `'payment_link.updated'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_PIX_REFUND_RECEIVED` | `'pix_refund.received'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_REFUND_ACCEPTED` | `'refund.accepted'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_REFUND_COMPLETED` | `'refund.completed'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_REFUND_FAILED` | `'refund.failed'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_REFUND_RECONCILIATION_REQUIRED` | `'refund.reconciliation_required'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_REFUND_REQUESTED` | `'refund.requested'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_STATEMENT_CREATED` | `'statement.created'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_TED_RECEIVED` | `'ted.received'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_WEBHOOK_TEST` | `'webhook.test'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_WITHDRAWAL_ACCEPTED` | `'withdrawal.accepted'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED` | `'withdrawal.automatic_settings_changed'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_WITHDRAWAL_COMPLETED` | `'withdrawal.completed'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_WITHDRAWAL_DESTINATION_CHANGED` | `'withdrawal.destination_changed'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_WITHDRAWAL_FAILED` | `'withdrawal.failed'` | `ListWebhookDeliveries.query.event_type` |
+| `LIST_WEBHOOK_DELIVERIES_QUERY_EVENT_TYPE_WITHDRAWAL_REQUESTED` | `'withdrawal.requested'` | `ListWebhookDeliveries.query.event_type` |
 | `LIST_WEBHOOK_DELIVERIES_QUERY_STATUS_CANCELED` | `'canceled'` | `ListWebhookDeliveries.query.status` |
 | `LIST_WEBHOOK_DELIVERIES_QUERY_STATUS_DELIVERED` | `'delivered'` | `ListWebhookDeliveries.query.status` |
 | `LIST_WEBHOOK_DELIVERIES_QUERY_STATUS_FAILED` | `'failed'` | `ListWebhookDeliveries.query.status` |
 | `LIST_WEBHOOK_DELIVERIES_QUERY_STATUS_PENDING` | `'pending'` | `ListWebhookDeliveries.query.status` |
 | `LIST_WEBHOOK_DELIVERIES_QUERY_STATUS_PROCESSING` | `'processing'` | `ListWebhookDeliveries.query.status` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_ACCOUNT_RESTORED` | `'account.restored'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_BALANCE_HOLD_CREATED` | `'balance.hold.created'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_BALANCE_HOLD_RELEASED` | `'balance.hold.released'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_BOLETO_COMPENSATED` | `'boleto.compensated'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_BOLETO_OVERPAYMENT_RECEIVED` | `'boleto.overpayment_received'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_BOLETO_PARTIAL_SETTLEMENT_DETECTED` | `'boleto.partial_settlement_detected'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CHARGE_CANCELED` | `'charge.canceled'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CHARGE_CREATED` | `'charge.created'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CHARGE_EXPIRED` | `'charge.expired'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CHARGE_FAILED` | `'charge.failed'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CHARGE_FULLY_REFUNDED` | `'charge.fully_refunded'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CHARGE_PAID` | `'charge.paid'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CHARGE_PARTIALLY_REFUNDED` | `'charge.partially_refunded'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CHARGE_PAYMENT_INSTRUCTIONS_AVAILABLE` | `'charge.payment_instructions_available'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CHARGE_PAYMENT_INSTRUCTIONS_FAILED` | `'charge.payment_instructions_failed'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CHARGE_UPDATED` | `'charge.updated'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CUSTOMER_CREATED` | `'customer.created'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CUSTOMER_DELETED` | `'customer.deleted'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_CUSTOMER_UPDATED` | `'customer.updated'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_DISPUTE_CLOSED` | `'dispute.closed'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_DISPUTE_FUNDS_DEBITED` | `'dispute.funds_debited'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_DISPUTE_OPENED` | `'dispute.opened'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_DISPUTE_UPDATED` | `'dispute.updated'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_PAYMENT_LINK_CREATED` | `'payment_link.created'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_PAYMENT_LINK_UPDATED` | `'payment_link.updated'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_PIX_REFUND_RECEIVED` | `'pix_refund.received'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_REFUND_ACCEPTED` | `'refund.accepted'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_REFUND_COMPLETED` | `'refund.completed'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_REFUND_FAILED` | `'refund.failed'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_REFUND_RECONCILIATION_REQUIRED` | `'refund.reconciliation_required'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_REFUND_REQUESTED` | `'refund.requested'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_STATEMENT_CREATED` | `'statement.created'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_TED_RECEIVED` | `'ted.received'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_WEBHOOK_TEST` | `'webhook.test'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_WITHDRAWAL_ACCEPTED` | `'withdrawal.accepted'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED` | `'withdrawal.automatic_settings_changed'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_WITHDRAWAL_COMPLETED` | `'withdrawal.completed'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_WITHDRAWAL_DESTINATION_CHANGED` | `'withdrawal.destination_changed'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_WITHDRAWAL_FAILED` | `'withdrawal.failed'` | `ListWebhookEvents.query.event_type` |
+| `LIST_WEBHOOK_EVENTS_QUERY_EVENT_TYPE_WITHDRAWAL_REQUESTED` | `'withdrawal.requested'` | `ListWebhookEvents.query.event_type` |
 | `LIST_WITHDRAWALS_QUERY_SORT_ORDER_ASC` | `'asc'` | `ListWithdrawals.query.sort_order` |
 | `LIST_WITHDRAWALS_QUERY_SORT_ORDER_DESC` | `'desc'` | `ListWithdrawals.query.sort_order` |
 | `PAYMENT_LINK_CREATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO` | `'boleto'` | `PaymentLinkCreatedWebhookEvent.data.payment_method` |
@@ -2006,18 +2074,6 @@ $params = ['payment_method' => EnumValues::CREATE_CHARGE_REQUEST_PAYMENT_METHOD_
 | `PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX` | `'pix'` | `PaymentLinkUpdatedWebhookEvent.data.payment_method` |
 | `PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION` | `'production'` | `PaymentLinkUpdatedWebhookEvent.environment` |
 | `PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX` | `'sandbox'` | `PaymentLinkUpdatedWebhookEvent.environment` |
-| `PIX_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO` | `'boleto'` | `PixAvailableWebhookEvent.data.payment_method` |
-| `PIX_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD` | `'credit_card'` | `PixAvailableWebhookEvent.data.payment_method` |
-| `PIX_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `'debit'` | `PixAvailableWebhookEvent.data.payment_method` |
-| `PIX_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX` | `'pix'` | `PixAvailableWebhookEvent.data.payment_method` |
-| `PIX_AVAILABLE_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION` | `'production'` | `PixAvailableWebhookEvent.environment` |
-| `PIX_AVAILABLE_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX` | `'sandbox'` | `PixAvailableWebhookEvent.environment` |
-| `PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO` | `'boleto'` | `PixIssuanceFailedWebhookEvent.data.payment_method` |
-| `PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD` | `'credit_card'` | `PixIssuanceFailedWebhookEvent.data.payment_method` |
-| `PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `'debit'` | `PixIssuanceFailedWebhookEvent.data.payment_method` |
-| `PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX` | `'pix'` | `PixIssuanceFailedWebhookEvent.data.payment_method` |
-| `PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION` | `'production'` | `PixIssuanceFailedWebhookEvent.environment` |
-| `PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX` | `'sandbox'` | `PixIssuanceFailedWebhookEvent.environment` |
 | `PIX_REFUND_RECEIVED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO` | `'boleto'` | `PixRefundReceivedWebhookEvent.data.payment_method` |
 | `PIX_REFUND_RECEIVED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD` | `'credit_card'` | `PixRefundReceivedWebhookEvent.data.payment_method` |
 | `PIX_REFUND_RECEIVED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `'debit'` | `PixRefundReceivedWebhookEvent.data.payment_method` |
@@ -2102,6 +2158,45 @@ $params = ['payment_method' => EnumValues::CREATE_CHARGE_REQUEST_PAYMENT_METHOD_
 | `TED_RECEIVED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX` | `'pix'` | `TedReceivedWebhookEvent.data.payment_method` |
 | `UPDATE_PAYMENT_LINK_REQUEST_PAYMENT_METHOD_TYPES_BOLETO` | `2` | `UpdatePaymentLinkRequest.payment_method_types` |
 | `UPDATE_PAYMENT_LINK_REQUEST_PAYMENT_METHOD_TYPES_PIX` | `1` | `UpdatePaymentLinkRequest.payment_method_types` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ACCOUNT_RESTORED` | `'account.restored'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_BALANCE_HOLD_CREATED` | `'balance.hold.created'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_BALANCE_HOLD_RELEASED` | `'balance.hold.released'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_BOLETO_COMPENSATED` | `'boleto.compensated'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_BOLETO_OVERPAYMENT_RECEIVED` | `'boleto.overpayment_received'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_BOLETO_PARTIAL_SETTLEMENT_DETECTED` | `'boleto.partial_settlement_detected'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_CHARGE_CANCELED` | `'charge.canceled'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_CHARGE_CREATED` | `'charge.created'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_CHARGE_EXPIRED` | `'charge.expired'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_CHARGE_FAILED` | `'charge.failed'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_CHARGE_FULLY_REFUNDED` | `'charge.fully_refunded'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_CHARGE_PAID` | `'charge.paid'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_CHARGE_PARTIALLY_REFUNDED` | `'charge.partially_refunded'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_CHARGE_PAYMENT_INSTRUCTIONS_AVAILABLE` | `'charge.payment_instructions_available'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_CHARGE_PAYMENT_INSTRUCTIONS_FAILED` | `'charge.payment_instructions_failed'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_CHARGE_UPDATED` | `'charge.updated'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_CUSTOMER_CREATED` | `'customer.created'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_CUSTOMER_DELETED` | `'customer.deleted'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_CUSTOMER_UPDATED` | `'customer.updated'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_DISPUTE_CLOSED` | `'dispute.closed'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_DISPUTE_FUNDS_DEBITED` | `'dispute.funds_debited'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_DISPUTE_OPENED` | `'dispute.opened'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_DISPUTE_UPDATED` | `'dispute.updated'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_PAYMENT_LINK_CREATED` | `'payment_link.created'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_PAYMENT_LINK_UPDATED` | `'payment_link.updated'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_PIX_REFUND_RECEIVED` | `'pix_refund.received'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_REFUND_ACCEPTED` | `'refund.accepted'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_REFUND_COMPLETED` | `'refund.completed'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_REFUND_FAILED` | `'refund.failed'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_REFUND_RECONCILIATION_REQUIRED` | `'refund.reconciliation_required'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_REFUND_REQUESTED` | `'refund.requested'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_STATEMENT_CREATED` | `'statement.created'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_TED_RECEIVED` | `'ted.received'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_WITHDRAWAL_ACCEPTED` | `'withdrawal.accepted'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED` | `'withdrawal.automatic_settings_changed'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_WITHDRAWAL_COMPLETED` | `'withdrawal.completed'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_WITHDRAWAL_DESTINATION_CHANGED` | `'withdrawal.destination_changed'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_WITHDRAWAL_FAILED` | `'withdrawal.failed'` | `UpdateWebhookRequest.events` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_WITHDRAWAL_REQUESTED` | `'withdrawal.requested'` | `UpdateWebhookRequest.events` |
 | `WEBHOOK_CREATED_DISABLED_REASON_CONTINUOUS_FAILURE` | `'continuous_failure'` | `WebhookCreated.disabled_reason` |
 | `WEBHOOK_CREATED_DISABLED_REASON_MANUAL` | `'manual'` | `WebhookCreated.disabled_reason` |
 | `WEBHOOK_DELIVERY_STATUS_CANCELED` | `'canceled'` | `WebhookDelivery.status` |
@@ -2173,33 +2268,24 @@ $params = ['payment_method' => EnumValues::CREATE_CHARGE_REQUEST_PAYMENT_METHOD_
 | `WITHDRAWAL_DESTINATION_CHANGED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `'debit'` | `WithdrawalDestinationChangedWebhookEvent.data.payment_method` |
 | `WITHDRAWAL_DESTINATION_CHANGED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX` | `'pix'` | `WithdrawalDestinationChangedWebhookEvent.data.payment_method` |
 | `WITHDRAWAL_DESTINATION_KEY_TYPE_CNPJ` | `'CNPJ'` | `WithdrawalDestination.key_type` |
-| `WITHDRAWAL_DESTINATION_KEY_TYPE_EMAIL` | `'EMAIL'` | `WithdrawalDestination.key_type` |
-| `WITHDRAWAL_DESTINATION_KEY_TYPE_EVP` | `'EVP'` | `WithdrawalDestination.key_type` |
-| `WITHDRAWAL_DESTINATION_KEY_TYPE_PHONE` | `'PHONE'` | `WithdrawalDestination.key_type` |
 | `WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO` | `'boleto'` | `WithdrawalFailedWebhookEvent.data.payment_method` |
 | `WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD` | `'credit_card'` | `WithdrawalFailedWebhookEvent.data.payment_method` |
 | `WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `'debit'` | `WithdrawalFailedWebhookEvent.data.payment_method` |
 | `WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX` | `'pix'` | `WithdrawalFailedWebhookEvent.data.payment_method` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_ABOVE_MAXIMUM_WITHDRAWAL` | `'ABOVE_MAXIMUM_WITHDRAWAL'` | `WithdrawalFailureReason.code` |
-| `WITHDRAWAL_FAILURE_REASON_CODE_BANK_ACCOUNT_UNAVAILABLE` | `'BANK_ACCOUNT_UNAVAILABLE'` | `WithdrawalFailureReason.code` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_BANK_PROCESSING_FAILURE` | `'BANK_PROCESSING_FAILURE'` | `WithdrawalFailureReason.code` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_BANK_TIMEOUT` | `'BANK_TIMEOUT'` | `WithdrawalFailureReason.code` |
-| `WITHDRAWAL_FAILURE_REASON_CODE_BANK_UNSUPPORTED` | `'BANK_UNSUPPORTED'` | `WithdrawalFailureReason.code` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_BELOW_MINIMUM_WITHDRAWAL` | `'BELOW_MINIMUM_WITHDRAWAL'` | `WithdrawalFailureReason.code` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_BLOCKED_BALANCE` | `'BLOCKED_BALANCE'` | `WithdrawalFailureReason.code` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_DUPLICATED_REQUEST` | `'DUPLICATED_REQUEST'` | `WithdrawalFailureReason.code` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_INSUFFICIENT_BALANCE` | `'INSUFFICIENT_BALANCE'` | `WithdrawalFailureReason.code` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_INTERNAL_ERROR` | `'INTERNAL_ERROR'` | `WithdrawalFailureReason.code` |
-| `WITHDRAWAL_FAILURE_REASON_CODE_INVALID_ACCOUNT_TYPE` | `'INVALID_ACCOUNT_TYPE'` | `WithdrawalFailureReason.code` |
-| `WITHDRAWAL_FAILURE_REASON_CODE_INVALID_BANK_ACCOUNT` | `'INVALID_BANK_ACCOUNT'` | `WithdrawalFailureReason.code` |
+| `WITHDRAWAL_FAILURE_REASON_CODE_INVALID_PIX_DESTINATION` | `'INVALID_PIX_DESTINATION'` | `WithdrawalFailureReason.code` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_RISK_POLICY_REJECTED` | `'RISK_POLICY_REJECTED'` | `WithdrawalFailureReason.code` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_WITHDRAWAL_FAILURE_REASON_UNAVAILABLE` | `'WITHDRAWAL_FAILURE_REASON_UNAVAILABLE'` | `WithdrawalFailureReason.code` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_WITHDRAWAL_LIMIT_REACHED` | `'WITHDRAWAL_LIMIT_REACHED'` | `WithdrawalFailureReason.code` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_WITHDRAWAL_TEMPORARILY_UNAVAILABLE` | `'WITHDRAWAL_TEMPORARILY_UNAVAILABLE'` | `WithdrawalFailureReason.code` |
 | `WITHDRAWAL_PIX_DESTINATION_KEY_TYPE_CNPJ` | `'CNPJ'` | `WithdrawalPixDestination.key_type` |
-| `WITHDRAWAL_PIX_DESTINATION_KEY_TYPE_EMAIL` | `'EMAIL'` | `WithdrawalPixDestination.key_type` |
-| `WITHDRAWAL_PIX_DESTINATION_KEY_TYPE_EVP` | `'EVP'` | `WithdrawalPixDestination.key_type` |
-| `WITHDRAWAL_PIX_DESTINATION_KEY_TYPE_PHONE` | `'PHONE'` | `WithdrawalPixDestination.key_type` |
 | `WITHDRAWAL_REQUESTED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO` | `'boleto'` | `WithdrawalRequestedWebhookEvent.data.payment_method` |
 | `WITHDRAWAL_REQUESTED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD` | `'credit_card'` | `WithdrawalRequestedWebhookEvent.data.payment_method` |
 | `WITHDRAWAL_REQUESTED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `'debit'` | `WithdrawalRequestedWebhookEvent.data.payment_method` |

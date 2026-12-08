@@ -68,7 +68,7 @@ final class WebhooksService extends AbstractService
      * Atualizar um webhook
      *
      * @param string $webhookId Identificador do webhook, recebido no cadastro ou na listagem.
-     * @param array{name?: string, url?: string, events?: list<string>, is_active?: bool} $params
+     * @param array{name?: string, url?: string, events?: list<'charge.created'|'charge.paid'|'charge.canceled'|'charge.failed'|'refund.requested'|'refund.completed'|'refund.failed'|'charge.updated'|'charge.expired'|'withdrawal.requested'|'withdrawal.completed'|'withdrawal.failed'|'dispute.opened'|'dispute.updated'|'dispute.closed'|'dispute.funds_debited'|'balance.hold.created'|'balance.hold.released'|'statement.created'|'ted.received'|'pix_refund.received'|'charge.payment_instructions_available'|'charge.payment_instructions_failed'|'boleto.compensated'|'payment_link.created'|'payment_link.updated'|'refund.accepted'|'account.restored'|'customer.created'|'customer.updated'|'customer.deleted'|'withdrawal.accepted'|'charge.fully_refunded'|'charge.partially_refunded'|'withdrawal.destination_changed'|'boleto.overpayment_received'|'refund.reconciliation_required'|'boleto.partial_settlement_detected'|'withdrawal.automatic_settings_changed'>, is_active?: bool} $params
      * @param array{api_key?: string, idempotency_key?: string, timeout?: float, max_network_retries?: int}|RequestOptions $options
      * @throws \Raims\Exception\ApiErrorException
      * @throws \Raims\Exception\ApiConnectionException

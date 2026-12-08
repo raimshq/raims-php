@@ -7,7 +7,6 @@ namespace Raims;
 use Raims\Exception\UnexpectedResponseException;
 use Raims\Generated\Contract;
 use Raims\HttpClient\HttpResponse;
-use Raims\Model\Withdrawal;
 
 /** Checks the published response structure while preserving unknown fields. */
 final class ResponseValidator
@@ -51,10 +50,6 @@ final class ResponseValidator
                 self::fail($response);
             }
             foreach ($schema['required'] ?? [] as $field) {
-                // The nullable model property stays null when a withdrawal omits bank details.
-                if ($field === 'bank_account' && $schema === Contract::RESPONSE_SCHEMAS[Withdrawal::class]) {
-                    continue;
-                }
                 if (!property_exists($value, $field)) {
                     self::fail($response);
                 }

@@ -8,7 +8,7 @@ namespace Raims\Generated;
 
 final class Contract
 {
-    public const SHA256 = '907609f20b18d9b08d6c748901fb6488b7a386417261e8fef5e99348834fb7f7';
+    public const SHA256 = '5def91da53c7f6415c77a93b95d33c3a9a01e6cc026e5f65d6914ccb2c9f2f7b';
 
     public const OPERATIONS = [
         'AdvanceWebhookDelivery' => [
@@ -3851,7 +3851,6 @@ final class Contract
                 'net_amount_cents',
                 'status',
                 'failure_reason',
-                'bank_account',
                 'pix_destination',
                 'requested_at',
                 'completed_at',
@@ -3883,10 +3882,6 @@ final class Contract
                     'ref' => 'Raims\\Model\\WithdrawalFailureReason',
                     'nullable' => true,
                 ],
-                'bank_account' => [
-                    'ref' => 'Raims\\Model\\WithdrawalBankAccount',
-                    'nullable' => true,
-                ],
                 'pix_destination' => [
                     'ref' => 'Raims\\Model\\WithdrawalPixDestination',
                     'nullable' => true,
@@ -3905,29 +3900,6 @@ final class Contract
                 ],
                 'canceled_at' => [
                     'type' => 'integer',
-                    'nullable' => true,
-                ],
-            ],
-        ],
-        'Raims\\Model\\WithdrawalBankAccount' => [
-            'type' => 'object',
-            'nullable' => false,
-            'required' => [
-                'bank_code',
-                'branch',
-                'account_number_masked',
-            ],
-            'properties' => [
-                'bank_code' => [
-                    'type' => 'string',
-                    'nullable' => false,
-                ],
-                'branch' => [
-                    'type' => 'string',
-                    'nullable' => true,
-                ],
-                'account_number_masked' => [
-                    'type' => 'string',
                     'nullable' => true,
                 ],
             ],

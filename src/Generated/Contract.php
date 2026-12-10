@@ -8,7 +8,7 @@ namespace Raims\Generated;
 
 final class Contract
 {
-    public const SHA256 = '5def91da53c7f6415c77a93b95d33c3a9a01e6cc026e5f65d6914ccb2c9f2f7b';
+    public const SHA256 = '159a93fb2611e79e948afceee261e03b282e1e5007df471e158648061a9cfb8a';
 
     public const OPERATIONS = [
         'AdvanceWebhookDelivery' => [

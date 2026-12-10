@@ -9,8 +9,8 @@ namespace Raims\Model;
 /**
  * @property-read float|null $percentage_rate Percentual da tarifa. Por exemplo, 0.8 representa 0,8%. Retorna null quando não houver parcela percentual informada.
  * @property-read int|null $fixed_fee_cents Parcela fixa da tarifa, em centavos de real. Por exemplo, 85 representa R$ 0,85. Retorna null quando não houver parcela fixa informada.
- * @property-read int|null $minimum_fee_cents Valor mínimo da tarifa, em centavos de real, ou null quando não houver mínimo informado.
- * @property-read int|null $maximum_fee_cents Valor máximo da tarifa, em centavos de real, ou null quando não houver máximo informado.
+ * @property-read int|null $minimum_fee_cents Valor mínimo da tarifa, em centavos de real. Retorna null quando o mínimo está ausente ou quando o plano é isento.
+ * @property-read int|null $maximum_fee_cents Valor máximo da tarifa, em centavos de real. Retorna null quando o máximo está ausente ou quando o plano é isento.
  */
 final class AccountFee extends \Raims\ApiResource
 {

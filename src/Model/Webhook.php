@@ -12,7 +12,7 @@ namespace Raims\Model;
  * @property-read string $url URL HTTPS cadastrada para receber os eventos.
  * @property-read list<string> $events Códigos dos eventos assinados por este destino.
  * @property-read bool $is_active Indica se o webhook está ativo para receber eventos.
- * @property-read null|'manual'|'continuous_failure' $disabled_reason Motivo da desativação: manual para uma ação do cliente; continuous_failure pode aparecer em cadastros desativados anteriormente por falhas. Retorna null quando o webhook está ativo.
+ * @property-read null|'manual'|'continuous_failure' $disabled_reason Motivo da desativação do webhook. `manual` indica uma ação do cliente. `continuous_failure` indica que a Raims desativou o webhook automaticamente após falhas contínuas de entrega. O valor é `null` quando o webhook está ativo.
  * @property-read int|null $disabled_at Instante da desativação, em segundos Unix UTC, ou null quando o webhook está ativo ou essa data não foi registrada.
  * @property-read int|null $previous_secret_expires_at Fim da validade do segredo anterior, em segundos Unix UTC, ou null quando não há transição vigente.
  * @property-read int $created_at Instante do cadastro, em segundos Unix UTC.

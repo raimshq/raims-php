@@ -110,6 +110,37 @@ function modelName(array $schema): ?string
     return isset($schema['$ref']) ? basename($schema['$ref']) : null;
 }
 
+/** Recognize conjunctions of mutually exclusive pairs of declared object fields. */
+function hasPresenceGuards(array $schema): bool
+{
+    $clauses = $schema['allOf'];
+    $properties = $schema['properties'] ?? null;
+    if (($schema['type'] ?? null) !== 'object' || !is_array($properties)
+        || !is_array($clauses) || !array_is_list($clauses) || $clauses === []) {
+        return false;
+    }
+    foreach ($clauses as $clause) {
+        if (!is_array($clause) || array_keys($clause) !== ['not']) {
+            return false;
+        }
+        $exclusion = $clause['not'];
+        if (!is_array($exclusion) || array_keys($exclusion) !== ['required']) {
+            return false;
+        }
+        $fields = $exclusion['required'];
+        if (!is_array($fields) || !array_is_list($fields) || count($fields) !== 2) {
+            return false;
+        }
+        [$left, $right] = $fields;
+        if ($left === $right || !is_string($left) || !is_string($right)
+            || !array_key_exists($left, $properties) || !array_key_exists($right, $properties)) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 /** Normalize only compositions whose meaning is represented by this generator. */
 function normalizeSchema(array $schema): array
 {
@@ -127,7 +158,7 @@ function normalizeSchema(array $schema): array
         // The PHP type is shared by all alternatives. The pinned schema retains the patterns.
         return ['type' => 'string'];
     }
-    if (isset($schema['allOf'])) {
+    if (array_key_exists('allOf', $schema) && !hasPresenceGuards($schema)) {
         throw new RuntimeException('Unsupported schema composition. Add explicit generator support before updating the contract.');
     }
     if (!isset($schema['anyOf'])) {
@@ -156,6 +187,24 @@ function schemaIsNullable(array $schema): bool
     return ($schema['x-sdk-nullable'] ?? false) || in_array('null', (array) ($schema['type'] ?? []), true);
 }
 
+/** Keep optional text-map keys in the existing PHPDoc map type. */
+function isRefinedTextMap(array $schema): bool
+{
+    $additional = $schema['additionalProperties'] ?? null;
+    $fields = $schema['properties'] ?? null;
+    if (!is_array($additional) || ($additional['type'] ?? null) !== ['string', 'null']
+        || !is_array($fields) || $fields === [] || !empty($schema['required'])) {
+        return false;
+    }
+    foreach ($fields as $field) {
+        if (!is_array($field) || ($field['type'] ?? null) !== $additional['type']) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 function docType(array $schema, bool $shape = false, int $depth = 0): string
 {
     $schema = normalizeSchema($schema);
@@ -179,7 +228,7 @@ function docType(array $schema, bool $shape = false, int $depth = 0): string
     if ($type === 'object' && isset($schema['additionalProperties']) && is_array($schema['additionalProperties'])) {
         $result = 'array<string, ' . docType($schema['additionalProperties'], $shape, $depth + 1) . '>|\\stdClass';
     }
-    if ($shape && $type === 'object' && isset($schema['properties']) && $depth < 4) {
+    if ($shape && $type === 'object' && isset($schema['properties']) && $depth < 4 && !isRefinedTextMap($schema)) {
         $parts = [];
         foreach ($schema['properties'] as $name => $prop) {
             $optional = in_array($name, $schema['required'] ?? [], true) ? '' : '?';

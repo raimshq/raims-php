@@ -223,7 +223,7 @@ Create a charge for an existing customer. Supply the amount in cents. Without a 
 | `cancel_redirect_url` | `string\|null` | No | HTTPS URL on your website for the payer to return from checkout. Returning does not cancel the charge, Pix, or boleto. Credentials in the address, literal IPs, localhost, and Raims domains are not accepted. When supplied, generates checkout_url even with send_email false. If omitted, empty, or null, no return destination is set. |
 | `payment_method_types` | `list<1\|2>\|null` | No | Allowed methods for the charge: 1 for Pix and 2 for boleto. Omission or null uses the inherited checkout settings. Supply a list without duplicates. A custom configuration replaces the account default; a link configuration can only restrict that list. Combine with payment_method omitted or set to 0. |
 | `external_reference` | `string\|null` | No | Order or charge reference in your system. Null, empty text, or whitespace leaves it without a reference. It may be repeated and does not prevent duplicate charges. It differs from the reference on the customer record. |
-| `metadata` | `array<string, string\|null>\|\stdClass\|null` | No | Integration data associated with the charge, as key and text pairs. Keys are case-sensitive. Omission, null, or {} creates the charge without this data; pairs with a null value are not included. Empty text is a valid value. |
+| `metadata` | `array<string, string\|null>\|\stdClass\|null` | No | Charge integration data as key and text pairs. Keys are case-sensitive. Omit this field or send null or {} to create the charge without integration data. Pairs with a null value are omitted. The webhook_order_reference key has its own format. |
 
 Returns: `201` `ChargeCreated`, `202` `ChargeCreated`.
 
@@ -302,7 +302,7 @@ Updates a charge's title, description, external reference, and integration data 
 | `title` | `string\|null` | No | Charge title. Omit it to keep the current title; send null or empty text to remove it. |
 | `description` | `string\|null` | No | Charge description. Omit it to keep the current description; send null or empty text to remove it. |
 | `external_reference` | `string\|null` | No | Order or charge reference in your system. Omit it to keep the current value; send null or empty text to remove it. It may be repeated on other charges and is independent of the customer reference. |
-| `metadata` | `array<string, string\|null>\|\stdClass\|null` | No | Integration data associated with the resource. Supply key and text pairs. Keys are case-sensitive. Omission or {} preserves the data; null removes all pairs, and null for a key removes only that key. Empty text is a valid value. |
+| `metadata` | `array<string, string\|null>\|\stdClass\|null` | No | Charge integration data. Keys are case-sensitive. Omit this field or send {} to keep the existing data. Send null for the map to remove every pair or null for a key to remove only that key. The webhook_order_reference key has its own format. |
 
 Returns: `200` `Charge`.
 

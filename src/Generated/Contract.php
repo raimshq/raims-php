@@ -8,7 +8,7 @@ namespace Raims\Generated;
 
 final class Contract
 {
-    public const SHA256 = '67a0687f7f69f9908a87ce8c652cd597a10eab676429bd2b1eab1f8ac4ebb476';
+    public const SHA256 = 'b817c33774059668359a94e33c5dfd3a0ba2fd57d475001eb51e2d6ebe32227f';
 
     public const OPERATIONS = [
         'AdvanceWebhookDelivery' => [
@@ -110,7 +110,6 @@ final class Contract
             'body' => true,
             'idempotency' => true,
             'responses' => [
-                200 => 'Raims\\Model\\PaymentLink',
                 201 => 'Raims\\Model\\PaymentLink',
             ],
         ],
@@ -2471,7 +2470,7 @@ final class Contract
                 ],
                 'charge_id' => [
                     'type' => 'string',
-                    'nullable' => false,
+                    'nullable' => true,
                 ],
                 'url' => [
                     'type' => 'string',
@@ -2531,7 +2530,7 @@ final class Contract
                 ],
                 'charge_id' => [
                     'type' => 'string',
-                    'nullable' => false,
+                    'nullable' => true,
                 ],
                 'url' => [
                     'type' => 'string',

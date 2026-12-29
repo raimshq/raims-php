@@ -11,9 +11,9 @@ use Raims\RequestOptions;
 final class PaymentLinksService extends AbstractService
 {
     /**
-     * Criar ou recuperar um link de pagamento
+     * Criar link de pagamento
      *
-     * @param array{charge_id: string, success_redirect_url?: string|null, cancel_redirect_url?: string|null, payment_method_types?: list<1|2>|null} $params
+     * @param array{amount_cents: int, due_date: int, title: string, description?: string|null, external_reference?: string|null, success_redirect_url?: string|null, cancel_redirect_url?: string|null, payment_method_types?: list<1|2>|null} $params
      * @param array{api_key?: string, idempotency_key?: string, timeout?: float, max_network_retries?: int}|RequestOptions $options
      * @throws \Raims\Exception\ApiErrorException
      * @throws \Raims\Exception\ApiConnectionException

@@ -672,7 +672,7 @@ Does not accept `idempotency_key`.
 
 ### `create`
 
-Create or retrieve a payment link.
+Create a payment link.
 
 ```php
 $raims->paymentLinks->create($params, $options);
@@ -680,16 +680,20 @@ $raims->paymentLinks->create($params, $options);
 
 `POST /v1/payment_links` · `CreatePaymentLink`
 
-Create the link for an existing charge or return the same link when it already exists. Supply charge_id. A new link starts active; reusing a paused link preserves the pause. Title, amount, due date, and customer come from the charge. This request does not create another charge, issue payments, or request email.
+Create a checkout with a fixed amount and due date. The payer enters their information at checkout. The customer and charge are linked after confirmation. Use the same idempotency key to retry the creation.
 
 | Field in `$params` | Type | Required | Description |
 | --- | --- | --- | --- |
-| `charge_id` | `string` | Yes | Identifier of the existing charge. The link uses that charge's customer, amount, and due date. |
-| `success_redirect_url` | `string\|null` | No | HTTPS return URL after confirmed payment. Omission, null, or empty text preserves the existing URL. |
-| `cancel_redirect_url` | `string\|null` | No | HTTPS URL for returning to your website. Returning does not cancel the charge. Omission, null, or empty text preserves the existing URL. |
-| `payment_method_types` | `list<1\|2>\|null` | No | Allowed methods for the link. Omission preserves the configuration; null removes the custom configuration. A list restricts checkout methods and cannot expand the methods allowed by the charge. |
+| `amount_cents` | `int` | Yes | Purchase amount in Brazilian centavos. |
+| `due_date` | `int` | Yes | Link expiration as a Unix timestamp in UTC seconds. |
+| `title` | `string` | Yes | Title displayed at checkout. |
+| `description` | `string\|null` | No | Optional purchase description. |
+| `external_reference` | `string\|null` | No | Purchase identifier in your system, saved on the charge when the payer confirms. |
+| `success_redirect_url` | `string\|null` | No | Return URL after payment is confirmed. |
+| `cancel_redirect_url` | `string\|null` | No | URL to return to your site. Returning to the site preserves the link and charge. |
+| `payment_method_types` | `list<1\|2>\|null` | No | Payment methods accepted at checkout. Defaults to Pix. |
 
-Returns: `200` `PaymentLink`, `201` `PaymentLink`.
+Returns: `201` `PaymentLink`.
 
 Accepts `idempotency_key` in `$options`.
 
@@ -703,7 +707,7 @@ $raims->paymentLinks->all($params, $options);
 
 `GET /v1/payment_links` · `ListPaymentLinks`
 
-Lists links in the authenticated company and environment, in descending order of their linked charges. Use charge_id to find a charge's link and page.next_after to continue.
+Lists links for the authenticated company and environment, newest first. Includes links awaiting the payer. Use charge_id to filter by associated charge.
 
 | Field in `$params` | Type | Required | Description |
 | --- | --- | --- | --- |

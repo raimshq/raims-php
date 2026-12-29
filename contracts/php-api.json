@@ -10373,7 +10373,7 @@
                     },
                     "charge_id": {
                         "access": "-read",
-                        "type": "string"
+                        "type": "string|null"
                     },
                     "created_at": {
                         "access": "-read",
@@ -10466,7 +10466,7 @@
                     },
                     "charge_id": {
                         "access": "-read",
-                        "type": "string"
+                        "type": "string|null"
                     },
                     "created_at": {
                         "access": "-read",
@@ -14600,7 +14600,7 @@
                     "declared_type": null,
                     "value": {
                         "type": "string",
-                        "value": "2.0.0"
+                        "value": "3.0.0"
                     }
                 }
             },
@@ -16464,7 +16464,7 @@
                         "properties": [],
                         "params": {
                             "options": "array{api_key?:string,idempotency_key?:string,timeout?:float,max_network_retries?:int}|RequestOptions",
-                            "params": "array{charge_id:string,success_redirect_url?:string|null,cancel_redirect_url?:string|null,payment_method_types?:list<1|2>|null}"
+                            "params": "array{amount_cents:int,due_date:int,title:string,description?:string|null,external_reference?:string|null,success_redirect_url?:string|null,cancel_redirect_url?:string|null,payment_method_types?:list<1|2>|null}"
                         },
                         "types": []
                     }

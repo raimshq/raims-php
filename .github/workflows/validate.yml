@@ -32,11 +32,11 @@ jobs:
           - php: '8.2'
             php_version: '8.2.36'
           - php: '8.3'
-            php_version: '8.3.37'
+            php_version: '8.3.38'
           - php: '8.4'
-            php_version: '8.4.28'
+            php_version: '8.4.29'
           - php: '8.5'
-            php_version: '8.5.13'
+            php_version: '8.5.14'
     defaults:
       run:
         shell: bash

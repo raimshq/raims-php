@@ -8,8 +8,8 @@ namespace Raims\Model;
 
 /**
  * @property-read string $id Identificador público do link de pagamento.
- * @property-read string $charge_id Identificador da cobrança vinculada. Consulte a cobrança para obter seus dados financeiros.
- * @property-read string $url URL do checkout dessa cobrança. Repetir a criação reutiliza o mesmo link.
+ * @property-read string|null $charge_id Identificador da cobrança. Retorna null enquanto o link aguarda o pagador.
+ * @property-read string $url URL do checkout hospedado. Permanece a mesma após a criação da cobrança.
  * @property-read string|null $success_redirect_url URL de retorno após a confirmação do pagamento, ou null quando não configurada.
  * @property-read string|null $cancel_redirect_url URL de retorno ao seu site, ou null quando não configurada. Voltar ao site não cancela a cobrança.
  * @property-read list<1|2>|null $payment_method_types Configuração própria de Pix e boleto no link. Null indica herança; uma lista vazia indica que a configuração não contém nenhum desses meios. A disponibilidade efetiva aparece em effective_payment_method_types.

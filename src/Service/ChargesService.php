@@ -156,6 +156,23 @@ final class ChargesService extends AbstractService
     }
 
     /**
+     * Consultar cota mensal de boleto
+     *
+     * @param array{api_key?: string, idempotency_key?: string, timeout?: float, max_network_retries?: int}|RequestOptions $options
+     * @throws \Raims\Exception\ApiErrorException
+     * @throws \Raims\Exception\ApiConnectionException
+     */
+    public function retrieveBoletoLimits(#[\SensitiveParameter] array|RequestOptions $options = []): \Raims\Model\BoletoLimits
+    {
+        $response = $this->requestor->request('GetBoletoLimits', [], [], $options);
+        if (!$response instanceof \Raims\Model\BoletoLimits) {
+            throw new \Raims\Exception\UnexpectedResponseException('The endpoint returned an unexpected resource type.', $response?->getLastResponse());
+        }
+
+        return $response;
+    }
+
+    /**
      * Solicitar estorno
      *
      * @param string $id Identificador da cobrança que recebeu o pagamento Pix.

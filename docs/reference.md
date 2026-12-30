@@ -380,6 +380,22 @@ Returns: `200` `FinancialDocument`.
 
 Does not accept `idempotency_key`.
 
+### `retrieveBoletoLimits`
+
+Get the monthly boleto issuance limit.
+
+```php
+$raims->charges->retrieveBoletoLimits($options);
+```
+
+`GET /v1/charges/boleto/limits` · `GetBoletoLimits`
+
+Get the authenticated company’s issuance quota. In Production, the period follows the São Paulo calendar month. This request does not reserve an issuance slot. In Sandbox, limits is null.
+
+Returns: `200` `BoletoLimits`.
+
+Does not accept `idempotency_key`.
+
 ### `createRefund`
 
 Request a refund.

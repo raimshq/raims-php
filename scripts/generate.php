@@ -49,7 +49,7 @@ $services = [
     'Charges' => [
         'create' => 'CreateCharge', 'all' => 'ListCharges', 'retrieve' => 'GetCharge', 'update' => 'UpdateCharge',
         'revoke' => 'RevokeCharge', 'retrievePayment' => 'GetChargePayment', 'retrieveReceipt' => 'GetChargeReceipt',
-        'retrieveBoleto' => 'GetChargeBoleto', 'createRefund' => 'CreateRefund', 'allRefunds' => 'ListChargeRefunds',
+        'retrieveBoleto' => 'GetChargeBoleto', 'retrieveBoletoLimits' => 'GetBoletoLimits', 'createRefund' => 'CreateRefund', 'allRefunds' => 'ListChargeRefunds',
         'retrieveRefundEligibility' => 'GetRefundEligibility', 'statistics' => 'GetChargeStatistics',
     ],
     'Customers' => [

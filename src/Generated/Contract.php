@@ -8,7 +8,7 @@ namespace Raims\Generated;
 
 final class Contract
 {
-    public const SHA256 = 'b817c33774059668359a94e33c5dfd3a0ba2fd57d475001eb51e2d6ebe32227f';
+    public const SHA256 = 'e51a593d096ae1c950fd99d5902858913f8115502cd1b99150f8c0271e55d000';
 
     public const OPERATIONS = [
         'AdvanceWebhookDelivery' => [
@@ -286,6 +286,16 @@ final class Contract
             'idempotency' => false,
             'responses' => [
                 200 => 'Raims\\Model\\BalanceForecast',
+            ],
+        ],
+        'GetBoletoLimits' => [
+            'method' => 'GET',
+            'path' => '/v1/charges/boleto/limits',
+            'query' => [],
+            'body' => false,
+            'idempotency' => false,
+            'responses' => [
+                200 => 'Raims\\Model\\BoletoLimits',
             ],
         ],
         'GetCharge' => [
@@ -1121,6 +1131,57 @@ final class Contract
                 'updated_at' => [
                     'type' => 'integer',
                     'nullable' => true,
+                ],
+            ],
+        ],
+        'Raims\\Model\\BoletoLimits' => [
+            'type' => 'object',
+            'nullable' => false,
+            'required' => [
+                'limits',
+            ],
+            'properties' => [
+                'limits' => [
+                    'ref' => 'Raims\\Model\\BoletoMonthLimits',
+                    'nullable' => true,
+                ],
+            ],
+        ],
+        'Raims\\Model\\BoletoMonthLimits' => [
+            'type' => 'object',
+            'nullable' => false,
+            'required' => [
+                'month',
+                'monthly_limit',
+                'reserved',
+                'consumed',
+                'remaining',
+                'period_ends_at',
+            ],
+            'properties' => [
+                'month' => [
+                    'type' => 'string',
+                    'nullable' => false,
+                ],
+                'monthly_limit' => [
+                    'type' => 'integer',
+                    'nullable' => false,
+                ],
+                'reserved' => [
+                    'type' => 'integer',
+                    'nullable' => false,
+                ],
+                'consumed' => [
+                    'type' => 'integer',
+                    'nullable' => false,
+                ],
+                'remaining' => [
+                    'type' => 'integer',
+                    'nullable' => false,
+                ],
+                'period_ends_at' => [
+                    'type' => 'integer',
+                    'nullable' => false,
                 ],
             ],
         ],
